@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Create Account</title>
+
+<style>
+body{
+font-family:Arial;
+background:#aeb9dd;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+margin:0;
+}
+
+.container{
+background:#f4f4f4;
+padding:40px;
+border-radius:18px;
+width:380px;
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+text-align:center;
+}
+
+h2{
+margin-bottom:25px;
+color:#2c3e50;
+}
+
+.input-box{
+display:flex;
+align-items:center;
+background:#fff;
+border-radius:8px;
+padding:10px;
+margin-bottom:15px;
+border:1px solid #ccc;
+}
+
+.input-box i{
+margin-right:10px;
+color:#2c3e50;
+}
+
+.input-box input{
+border:none;
+outline:none;
+width:100%;
+font-size:15px;
+}
+
+button{
+width:100%;
+padding:12px;
+background:#2c3e50;
+color:white;
+border:none;
+border-radius:8px;
+font-size:16px;
+cursor:pointer;
+margin-top:10px;
+}
+
+p{
+margin-top:15px;
+}
+
+a{
+color:#2c3e50;
+font-weight:bold;
+text-decoration:none;
+}
+</style>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Create Account</h2>
+
+<div class="input-box">
+<i class="fa fa-user"></i>
+<input type="text" id="username" placeholder="Username">
+</div>
+
+<div class="input-box">
+<i class="fa fa-envelope"></i>
+<input type="email" id="email" placeholder="Email">
+</div>
+
+<div class="input-box">
+<i class="fa fa-lock"></i>
+<input type="password" id="password" placeholder="Password">
+</div>
+
+<div class="input-box">
+<i class="fa fa-lock"></i>
+<input type="password" id="confirm" placeholder="Confirm Password">
+</div>
+
+<button onclick="register()">Register</button>
+
+<p>Already have an account? <a href="login.html">Login</a></p>
+
+</div>
+
+<script>
+function register(){
+
+const username=document.getElementById("username").value;
+const email=document.getElementById("email").value;
+const password=document.getElementById("password").value;
+const confirm=document.getElementById("confirm").value;
+
+if(username===""||email===""||password===""){
+alert("Fill all fields");
+return;
+}
+
+if(password!==confirm){
+alert("Password not match");
+return;
+}
+
+const user={
+username:username,
+email:email,
+password:password
+};
+
+localStorage.setItem("user",JSON.stringify(user));
+
+alert("Register Success ✅");
+
+window.location.href="login.html";
+
+}
+</script>
+
+</body>
+</html>

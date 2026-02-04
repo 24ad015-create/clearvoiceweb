@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>User Login</title>
+<style>
+body{
+    background:#b9ccff;
+    font-family:Arial;
+}
+.box{
+    width:350px;
+    margin:120px auto;
+    background:white;
+    padding:30px;
+    border-radius:10px;
+}
+input,button{
+    width:100%;
+    padding:10px;
+    margin-top:10px;
+}
+button{
+    background:#2c3e50;
+    color:white;
+    border:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+<h2>User Login</h2>
+
+<input type="text" id="user" placeholder="Username">
+<input type="password" id="pass" placeholder="Password">
+
+<button onclick="login()">Login</button>
+</div>
+
+<script>
+function login(){
+    if(
+        document.getElementById("user").value === "user" &&
+        document.getElementById("pass").value === "123"
+    ){
+        window.location.href = "user-dashboard-user.html";
+    } else {
+        alert("Invalid User Login");
+    }
+}
+</script>
+
+</body>
+</html>

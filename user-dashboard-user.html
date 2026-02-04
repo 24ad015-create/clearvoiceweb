@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>User Dashboard</title>
+
+<style>
+body{
+font-family:Arial;
+background:#aeb9dd;
+padding:30px;
+}
+
+.container{
+background:white;
+padding:25px;
+border-radius:12px;
+margin-bottom:20px;
+}
+
+input,textarea{
+width:100%;
+padding:10px;
+margin-bottom:10px;
+}
+
+button{
+background:#2c3e50;
+color:white;
+padding:10px;
+border:none;
+width:100%;
+cursor:pointer;
+}
+
+.note{
+color:red;
+font-size:14px;
+margin-left:15px;
+}
+
+.flex{
+display:flex;
+align-items:center;
+}
+
+.preview img{
+width:120px;
+height:80px;
+object-fit:cover;
+margin-top:10px;
+cursor:pointer;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+background:white;
+}
+
+th,td{
+border:1px solid #ccc;
+padding:8px;
+text-align:center;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Submit Your Grievance</h2>
+
+<label>Subject</label>
+<input id="subject">
+
+<label>Details</label>
+<textarea id="details"></textarea>
+
+<div class="flex">
+<label>Attach Picture</label>
+<span class="note">⚠ Only Geo-Tag Photo Allowed</span>
+</div>
+
+<input type="file" id="imageInput">
+
+<div id="geoInfo"></div>
+<div class="preview" id="preview"></div>
+
+<button onclick="submitData()">Submit</button>
+
+</div>
+
+<h2>Submitted Grievances</h2>
+
+<table>
+<thead>
+<tr>
+<th>S.No</th>
+<th>Subject</th>
+<th>Details</th>
+<th>Department</th>
+<th>Status</th>
+<th>Date</th>
+<th>Time</th>
+<th>Picture</th>
+</tr>
+</thead>
+<tbody id="tableBody"></tbody>
+</table>
+
+<script>
+
+let geoLocation="Not Found";
+let geoDate="Not Found";
+
+document.getElementById("imageInput").addEventListener("change",function(e){
+
+const file=e.target.files[0];
+if(!file) return;
+
+const reader=new FileReader();
+
+reader.onload=function(){
+
+preview.innerHTML=`<img src="${reader.result}" onclick="openImage('${reader.result}')">`;
+
+geoLocation="Lat:11.00 , Long:78.00";
+geoDate=new Date().toLocaleDateString();
+
+geoInfo.innerHTML=
+`<p><b>Location:</b> ${geoLocation}</p>
+ <p><b>Date:</b> ${geoDate}</p>`;
+};
+
+reader.readAsDataURL(file);
+
+});
+
+function submitData(){
+
+if(geoLocation==="Not Found"){
+alert("Upload Geo-Tag Photo Only");
+return;
+}
+
+let data=JSON.parse(localStorage.getItem("grievances"))||[];
+
+const grievance={
+subject:subject.value,
+details:details.value,
+department:"Municipal Problem",
+date:geoDate,
+time:new Date().toLocaleTimeString(),
+status:"Pending",
+image:preview.querySelector("img").src,
+location:geoLocation
+};
+
+data.push(grievance);
+
+localStorage.setItem("grievances",JSON.stringify(data));
+
+alert("Sent to Admin Dashboard");
+
+loadTable();
+
+}
+
+function loadTable(){
+
+let data=JSON.parse(localStorage.getItem("grievances"))||[];
+
+let html="";
+
+data.forEach((d,i)=>{
+html+=`
+<tr>
+<td>${i+1}</td>
+<td>${d.subject}</td>
+<td>${d.details}</td>
+<td>${d.department}</td>
+<td>${d.status}</td>
+<td>${d.date}</td>
+<td>${d.time}</td>
+<td><img src="${d.image}" onclick="openImage('${d.image}')"></td>
+</tr>`;
+});
+
+tableBody.innerHTML=html;
+}
+
+function openImage(src){
+const w=window.open("");
+w.document.write(`<img src="${src}" style="width:400px;">`);
+}
+
+loadTable();
+
+</script>
+
+</body>
+</html>

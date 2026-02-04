@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #c7d6ff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .container {
+            display: flex;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+        .login-box {
+            padding: 30px;
+            width: 300px;
+        }
+        .hidden {
+            display: none;
+        }
+        input, button {
+            width: 100%;
+            padding: 8px;
+        }
+        button {
+            background: #2c3e50;
+            color: white;
+            border: none;
+        }
+        .admin-link {
+            font-size: 12px;
+            color: gray;
+            cursor: pointer;
+            margin-top: 10px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- 👤 USER LOGIN -->
+    <div class="login-box" id="userBox">
+        <h3>User Login</h3>
+        <form action="user-dashboard-user.html">
+            <label>Username</label><br>
+            <input type="text" required><br><br>
+
+            <label>Password</label><br>
+            <input type="password" required><br><br>
+
+            <button type="submit">Login</button>
+        </form>
+
+        <!-- ADMIN SECRET LINK -->
+        <div class="admin-link" onclick="showAdmin()">
+            Admin access
+        </div>
+    </div>
+
+    <!-- 👮 ADMIN LOGIN (HIDDEN) -->
+    <div class="login-box hidden" id="adminBox">
+        <h3>Admin Login</h3>
+        <form onsubmit="adminLogin(event)">
+            <label>Username</label><br>
+            <input type="text" id="adminUser" required><br><br>
+
+            <label>Password</label><br>
+            <input type="password" id="adminPass" required><br><br>
+
+            <button type="submit">Login</button>
+        </form>
+    </div>
+
+</div>
+
+<script>
+function showAdmin() {
+    document.getElementById("userBox").classList.add("hidden");
+    document.getElementById("adminBox").classList.remove("hidden");
+}
+
+function adminLogin(e) {
+    e.preventDefault();
+    if (
+        document.getElementById("adminUser").value === "admin" &&
+        document.getElementById("adminPass").value === "admin123"
+    ) {
+        window.location.href = "admin-dashboard.html";
+    } else {
+        alert("Invalid admin login");
+    }
+}
+</script>
+
+</body>
+</html>
